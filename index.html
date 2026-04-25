@@ -1,0 +1,1706 @@
+
+html_content = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academy Gym - أكاديمي جيم | نادي كمال الأجسام المتخصص</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-light: #F4D03F;
+            --gold-dark: #B8860B;
+            --black: #0a0a0a;
+            --black-light: #141414;
+            --black-card: #1a1a1a;
+            --gray: #2a2a2a;
+            --gray-light: #888;
+            --white: #f5f5f5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--black);
+            color: var(--white);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--black);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 4px;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            transition: all 0.4s ease;
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(10, 10, 10, 0.98);
+            backdrop-filter: blur(20px);
+            padding: 0.8rem 5%;
+            box-shadow: 0 4px 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--gold);
+            text-decoration: none;
+        }
+
+        .logo i {
+            font-size: 2rem;
+            color: var(--gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            position: relative;
+            padding: 0.5rem 0;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 120px 5% 80px;
+            background: linear-gradient(135deg, rgba(10,10,10,0.95) 0%, rgba(20,20,20,0.9) 100%),
+                        radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%);
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            opacity: 0.5;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            margin-bottom: 2rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 6vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+            display: block;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-light);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: var(--black);
+            box-shadow: 0 4px 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-gold:hover {
+            background: var(--gold-light);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--gold);
+            border: 2px solid var(--gold);
+            margin-right: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Section Base */
+        section {
+            padding: 100px 5%;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.8rem, 4vw, 2.8rem);
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-header h2 span {
+            color: var(--gold);
+        }
+
+        .section-header p {
+            color: var(--gray-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .gold-line {
+            width: 60px;
+            height: 3px;
+            background: var(--gold);
+            margin: 1.5rem auto;
+            border-radius: 2px;
+        }
+
+        /* About */
+        .about {
+            background: var(--black-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-image {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+        }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            right: -20px;
+            width: 100%;
+            height: 100%;
+            border: 3px solid var(--gold);
+            border-radius: 20px;
+            z-index: -1;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .about-content h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-content h3 span {
+            color: var(--gold);
+        }
+
+        .about-content p {
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+            font-size: 1.05rem;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .feature {
+            text-align: center;
+            padding: 1.5rem;
+            background: var(--black-card);
+            border-radius: 15px;
+            border: 1px solid var(--gray);
+            transition: all 0.3s;
+        }
+
+        .feature:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .feature i {
+            font-size: 2rem;
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+        }
+
+        .feature h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        /* Trainers */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .trainer-card {
+            background: var(--black-card);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--gray);
+            transition: all 0.4s;
+            text-align: center;
+        }
+
+        .trainer-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(212, 175, 55, 0.15);
+        }
+
+        .trainer-img {
+            width: 100%;
+            height: 280px;
+            background: linear-gradient(135deg, var(--gray) 0%, var(--black-light) 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .trainer-img::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border: 3px solid var(--gold);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+
+        .trainer-img i {
+            font-size: 5rem;
+            color: var(--gold);
+            opacity: 0.8;
+        }
+
+        .trainer-info {
+            padding: 2rem;
+        }
+
+        .trainer-info h3 {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .trainer-info .role {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .trainer-contact {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .trainer-contact a {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+
+        .trainer-contact .call-btn {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .trainer-contact .call-btn:hover {
+            background: var(--gold-light);
+        }
+
+        .trainer-contact .wa-btn {
+            background: transparent;
+            color: #25D366;
+            border: 2px solid #25D366;
+        }
+
+        .trainer-contact .wa-btn:hover {
+            background: #25D366;
+            color: var(--black);
+        }
+
+        /* Hours */
+        .hours {
+            background: var(--black-light);
+        }
+
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .hour-card {
+            background: var(--black-card);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid var(--gray);
+            transition: all 0.3s;
+        }
+
+        .hour-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .hour-card.highlight {
+            border-color: var(--gold);
+            background: linear-gradient(145deg, var(--black-card) 0%, rgba(212,175,55,0.05) 100%);
+        }
+
+        .hour-card .day {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        .hour-card .period {
+            margin: 1rem 0;
+            padding: 1rem;
+            background: var(--black);
+            border-radius: 12px;
+        }
+
+        .hour-card .period-label {
+            font-size: 0.85rem;
+            color: var(--gray-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .hour-card .period-time {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .hour-card.off {
+            opacity: 0.6;
+        }
+
+        .hour-card.off .day {
+            color: var(--gray-light);
+        }
+
+        /* Calculator */
+        .calc-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--black-card);
+            border-radius: 25px;
+            padding: 3rem;
+            border: 1px solid var(--gray);
+        }
+
+        .calc-form {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .form-group.full {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-weight: 700;
+            color: var(--gold);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            border: 2px solid var(--gray);
+            background: var(--black);
+            color: var(--white);
+            font-size: 1rem;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--gold);
+        }
+
+        .form-group input::placeholder {
+            color: var(--gray-light);
+        }
+
+        .calc-btn {
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+            padding: 1.2rem;
+        }
+
+        .calc-results {
+            margin-top: 2.5rem;
+            display: none;
+        }
+
+        .calc-results.show {
+            display: block;
+            animation: fadeInUp 0.6s ease;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .bmi-display {
+            text-align: center;
+            padding: 2rem;
+            background: var(--black);
+            border-radius: 20px;
+            margin-bottom: 2rem;
+            border: 1px solid var(--gray);
+        }
+
+        .bmi-value {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+            line-height: 1;
+        }
+
+        .bmi-label {
+            font-size: 1.2rem;
+            color: var(--gray-light);
+            margin-top: 0.5rem;
+        }
+
+        .bmi-status {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-top: 1rem;
+            font-size: 1rem;
+        }
+
+        .recommendations {
+            background: var(--black);
+            border-radius: 20px;
+            padding: 2rem;
+            border: 1px solid var(--gray);
+        }
+
+        .recommendations h4 {
+            color: var(--gold);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .rec-card {
+            background: var(--black-card);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-right: 3px solid var(--gold);
+        }
+
+        .rec-card h5 {
+            color: var(--gold);
+            margin-bottom: 0.8rem;
+            font-size: 1rem;
+        }
+
+        .rec-card p, .rec-card ul {
+            color: var(--gray-light);
+            font-size: 0.95rem;
+        }
+
+        .rec-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rec-card ul li {
+            padding: 0.3rem 0;
+            padding-right: 1.2rem;
+            position: relative;
+        }
+
+        .rec-card ul li::before {
+            content: '•';
+            color: var(--gold);
+            position: absolute;
+            right: 0;
+        }
+
+        /* Location */
+        .location {
+            background: var(--black-light);
+        }
+
+        .location-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .location-card {
+            background: var(--black-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            border: 1px solid var(--gray);
+        }
+
+        .location-card h3 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-card p {
+            color: var(--gray-light);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .location-card p i {
+            color: var(--gold);
+            width: 20px;
+        }
+
+        .map-btn {
+            margin-top: 1.5rem;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .landmarks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .landmark-tag {
+            padding: 0.5rem 1rem;
+            background: var(--black);
+            border: 1px solid var(--gray);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            color: var(--gray-light);
+        }
+
+        /* Contact */
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            background: var(--black-card);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            border: 1px solid var(--gray);
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--gold);
+        }
+
+        .contact-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-card .phone {
+            color: var(--gold);
+            font-size: 1.3rem;
+            font-weight: 800;
+            margin: 1rem 0;
+            direction: ltr;
+        }
+
+        .contact-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 1.5rem;
+        }
+
+        .contact-actions a {
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .contact-actions .call {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        .contact-actions .call:hover {
+            background: var(--gold-light);
+        }
+
+        .contact-actions .whatsapp {
+            background: transparent;
+            color: #25D366;
+            border: 2px solid #25D366;
+        }
+
+        .contact-actions .whatsapp:hover {
+            background: #25D366;
+            color: var(--black);
+        }
+
+        .facebook-section {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .facebook-btn {
+            padding: 1rem 3rem;
+            font-size: 1.1rem;
+            background: #1877F2;
+            color: white;
+            border: none;
+        }
+
+        .facebook-btn:hover {
+            background: #166fe5;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--black);
+            border-top: 1px solid var(--gray);
+            padding: 3rem 5% 1.5rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand h3 {
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-brand p {
+            color: var(--gray-light);
+            line-height: 1.8;
+        }
+
+        .footer-links h4 {
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-links a {
+            display: block;
+            color: var(--gray-light);
+            text-decoration: none;
+            padding: 0.4rem 0;
+            transition: all 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--gold);
+            padding-right: 5px;
+        }
+
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .footer-social a {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: var(--black-card);
+            border: 1px solid var(--gray);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            text-decoration: none;
+        }
+
+        .footer-social a:hover {
+            background: var(--gold);
+            color: var(--black);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--gray);
+            color: var(--gray-light);
+            font-size: 0.9rem;
+        }
+
+        /* WhatsApp Float */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            z-index: 999;
+        }
+
+        .wa-float-btn {
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s;
+        }
+
+        .wa-float-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .wa-dropdown {
+            position: absolute;
+            bottom: 75px;
+            left: 0;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            min-width: 260px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            display: none;
+            animation: slideUp 0.3s ease;
+        }
+
+        .wa-dropdown.show {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .wa-dropdown a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 0.9rem;
+            color: #333;
+            text-decoration: none;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .wa-dropdown a:hover {
+            background: #f0f0f0;
+        }
+
+        .wa-dropdown a i {
+            color: #25D366;
+            font-size: 1.3rem;
+        }
+
+        /* Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s ease;
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .about-grid,
+            .location-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .about-image::before {
+                display: none;
+            }
+
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-social {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10,10,10,0.98);
+                flex-direction: column;
+                padding: 2rem;
+                gap: 1.5rem;
+                text-align: center;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .mobile-toggle {
+                display: block;
+            }
+
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .trainers-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .calc-form,
+            .rec-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-outline {
+                margin-right: 0;
+            }
+
+            section {
+                padding: 60px 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="logo">
+            <i class="fas fa-dumbbell"></i>
+            <span>Academy Gym</span>
+        </a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#trainers">الكباتن</a></li>
+            <li><a href="#hours">المواعيد</a></li>
+            <li><a href="#calculator">الحاسبة</a></li>
+            <li><a href="#location">الموقع</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="mobile-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <div class="hero-badge">نادي كمال الأجسام المتخصص</div>
+            <h1>ابني جسمك <span>بطريقة احترافية</span></h1>
+            <p>انضم إلى أكاديمي جيم وتحول إلى النسخة الأفضل من نفسك مع نخبة من أفضل الكباتنة المتخصصين في بناء الأجسام</p>
+            <div class="hero-buttons">
+                <a href="#calculator" class="btn btn-gold">
+                    <i class="fas fa-calculator"></i>
+                    احسب لياقتك
+                </a>
+                <a href="#contact" class="btn btn-outline">
+                    <i class="fas fa-phone"></i>
+                    تواصل معنا
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <div class="about-image fade-up">
+                <div style="width:100%; height:400px; background: linear-gradient(135deg, #1a1a1a 0%, #0a0a0a 100%); display:flex; align-items:center; justify-content:center;">
+                    <i class="fas fa-dumbbell" style="font-size: 6rem; color: var(--gold); opacity: 0.3;"></i>
+                </div>
+            </div>
+            <div class="about-content fade-up">
+                <h3>أكاديمي جيم <span>وجهتك الأولى للياقة</span></h3>
+                <p>نادي أكاديمي جيم هو وجهتك المثالية لبناء الجسم المثالي في دمنهور. نقدم بيئة تدريبية احترافية مع أحدث المعدات وأفضل الكباتنة المتخصصين في مجال كمال الأجسام واللياقة البدنية.</p>
+                <div class="features">
+                    <div class="feature">
+                        <i class="fas fa-user-tie"></i>
+                        <h4>تدريب احترافي</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray-light); margin-top: 0.3rem;">مع كباتنة معتمدين</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-cogs"></i>
+                        <h4>أحدث المعدات</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray-light); margin-top: 0.3rem;">لجميع التمارين</p>
+                    </div>
+                    <div class="feature">
+                        <i class="fas fa-chart-line"></i>
+                        <h4>متابعة يومية</h4>
+                        <p style="font-size: 0.85rem; color: var(--gray-light); margin-top: 0.3rem;">للتقدم المستمر</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Trainers -->
+    <section id="trainers">
+        <div class="section-header fade-up">
+            <h2>الكباتنة</h2>
+            <div class="gold-line"></div>
+            <p>نخبة من أفضل المدربين المتخصصين في بناء الأجسام</p>
+        </div>
+        <div class="trainers-grid">
+            <div class="trainer-card fade-up">
+                <div class="trainer-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="trainer-info">
+                    <h3>الكابتن محمد أبو السيد</h3>
+                    <p class="role">مدرب كمال أجسام متخصص</p>
+                    <div class="trainer-contact">
+                        <a href="tel:01096585997" class="call-btn">
+                            <i class="fas fa-phone"></i>
+                            اتصال
+                        </a>
+                        <a href="https://wa.me/201096585997" target="_blank" class="wa-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            واتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="trainer-card fade-up">
+                <div class="trainer-img">
+                    <i class="fas fa-user"></i>
+                </div>
+                <div class="trainer-info">
+                    <h3>الكابتن أحمد أبو السيد</h3>
+                    <p class="role">مدرب كمال أجسام متخصص</p>
+                    <div class="trainer-contact">
+                        <a href="tel:01065008552" class="call-btn">
+                            <i class="fas fa-phone"></i>
+                            اتصال
+                        </a>
+                        <a href="https://wa.me/201065008552" target="_blank" class="wa-btn">
+                            <i class="fab fa-whatsapp"></i>
+                            واتساب
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hours -->
+    <section class="hours" id="hours">
+        <div class="section-header fade-up">
+            <h2>مواعيد العمل</h2>
+            <div class="gold-line"></div>
+            <p>نحن هنا من أجلك طوال الأسبوع ما عدا الجمعة</p>
+        </div>
+        <div class="hours-grid">
+            <div class="hour-card highlight fade-up">
+                <div class="day">السبت - الأربعاء</div>
+                <p style="color: var(--gray-light); margin-bottom: 1rem;">6 أيام متواصلة</p>
+                <div class="period">
+                    <div class="period-label">الفترة الصباحية</div>
+                    <div class="period-time">12:00 ظ - 4:30 م</div>
+                </div>
+                <div class="period">
+                    <div class="period-label">الفترة المسائية</div>
+                    <div class="period-time">7:00 م - 1:00 ص</div>
+                </div>
+            </div>
+            <div class="hour-card fade-up">
+                <div class="day">الخميس</div>
+                <p style="color: var(--gray-light); margin-bottom: 1rem;">يوم واحد</p>
+                <div class="period">
+                    <div class="period-label">الفترة الصباحية</div>
+                    <div class="period-time">12:00 ظ - 4:30 م</div>
+                </div>
+                <div class="period">
+                    <div class="period-label">الفترة المسائية</div>
+                    <div class="period-time">7:00 م - 10:00 م</div>
+                </div>
+            </div>
+            <div class="hour-card off fade-up">
+                <div class="day">الجمعة</div>
+                <p style="color: var(--gray-light); margin: 2rem 0;">إجازة أسبوعية</p>
+                <i class="fas fa-bed" style="font-size: 3rem; color: var(--gray);"></i>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section id="calculator">
+        <div class="section-header fade-up">
+            <h2>حاسبة <span>اللياقة البدنية</span></h2>
+            <div class="gold-line"></div>
+            <p>احسب مؤشر كتلة جسمك واحصل على تقييم احترافي مع توصيات مخصصة</p>
+        </div>
+        <div class="calc-container fade-up">
+            <div class="calc-form">
+                <div class="form-group">
+                    <label for="calc-goal">الهدف</label>
+                    <select id="calc-goal">
+                        <option value="maintain">المحافظة على الوزن</option>
+                        <option value="loss">إنقاص الوزن</option>
+                        <option value="gain">زيادة الوزن / العضلات</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="calc-gender">الجنس</label>
+                    <select id="calc-gender">
+                        <option value="male">ذكر</option>
+                        <option value="female">أنثى</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="calc-height">الطول (سم)</label>
+                    <input type="number" id="calc-height" placeholder="مثال: 175" min="100" max="250">
+                </div>
+                <div class="form-group">
+                    <label for="calc-weight">الوزن (كجم)</label>
+                    <input type="number" id="calc-weight" placeholder="مثال: 75" min="30" max="200">
+                </div>
+                <div class="form-group">
+                    <label for="calc-age">العمر</label>
+                    <input type="number" id="calc-age" placeholder="مثال: 25" min="10" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="calc-activity">مستوى النشاط</label>
+                    <select id="calc-activity">
+                        <option value="1.2">قليل الحركة</option>
+                        <option value="1.375">نشاط خفيف (1-3 أيام)</option>
+                        <option value="1.55">نشاط متوسط (3-5 أيام)</option>
+                        <option value="1.725">نشاط عالٍ (6-7 أيام)</option>
+                    </select>
+                </div>
+            </div>
+            <button class="btn btn-gold calc-btn" onclick="calculate()">
+                <i class="fas fa-calculator"></i>
+                احسب النتائج
+            </button>
+
+            <div class="calc-results" id="calcResults">
+                <div class="bmi-display">
+                    <div class="bmi-value" id="bmiValue">--</div>
+                    <div class="bmi-label">مؤشر كتلة الجسم (BMI)</div>
+                    <div class="bmi-status" id="bmiStatus">--</div>
+                </div>
+
+                <div class="recommendations">
+                    <h4><i class="fas fa-clipboard-list"></i> التوصيات المخصصة</h4>
+                    <div class="rec-grid">
+                        <div class="rec-card">
+                            <h5><i class="fas fa-fire"></i> السعرات اليومية</h5>
+                            <p id="recCalories">--</p>
+                        </div>
+                        <div class="rec-card">
+                            <h5><i class="fas fa-tint"></i> الماء اليومي</h5>
+                            <p id="recWater">--</p>
+                        </div>
+                        <div class="rec-card">
+                            <h5><i class="fas fa-dumbbell"></i> التمارين المقترحة</h5>
+                            <ul id="recWorkout"></ul>
+                        </div>
+                        <div class="rec-card">
+                            <h5><i class="fas fa-apple-alt"></i> النظام الغذائي</h5>
+                            <ul id="recDiet"></ul>
+                        </div>
+                        <div class="rec-card">
+                            <h5><i class="fas fa-bullseye"></i> نصائح للهدف</h5>
+                            <ul id="recGoal"></ul>
+                        </div>
+                        <div class="rec-card">
+                            <h5><i class="fas fa-bed"></i> النوم والتعافي</h5>
+                            <ul id="recSleep"></ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location -->
+    <section class="location" id="location">
+        <div class="section-header fade-up">
+            <h2>موقع <span>النادي</span></h2>
+            <div class="gold-line"></div>
+        </div>
+        <div class="location-grid">
+            <div class="location-card fade-up">
+                <h3><i class="fas fa-map-marker-alt"></i> العنوان التفصيلي</h3>
+                <p><i class="fas fa-city"></i> دمنهور</p>
+                <p><i class="fas fa-road"></i> مشتل كرم</p>
+                <p><i class="fas fa-coffee"></i> خلف كافيه والي</p>
+                <p><i class="fas fa-building"></i> أمام القاعة الملكية</p>
+                <a href="https://maps.google.com/?q=دمنهور+مشتل+كرم" target="_blank" class="btn btn-gold map-btn">
+                    <i class="fas fa-location-arrow"></i>
+                    افتح الموقع على الخريطة
+                </a>
+            </div>
+            <div class="location-card fade-up">
+                <h3><i class="fas fa-landmark"></i> أقرب معالم</h3>
+                <div class="landmarks">
+                    <span class="landmark-tag"><i class="fas fa-tree"></i> مشتل كرم</span>
+                    <span class="landmark-tag"><i class="fas fa-coffee"></i> كافيه والي</span>
+                    <span class="landmark-tag"><i class="fas fa-crown"></i> القاعة الملكية</span>
+                </div>
+                <p style="margin-top: 2rem; color: var(--gray-light);">
+                    <i class="fas fa-info-circle" style="color: var(--gold);"></i>
+                    يمكنك الوصول إلينا بسهولة من خلال البحث عن أي من هذه المعالم القريبة
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="section-header fade-up">
+            <h2>تواصل <span>معنا</span></h2>
+            <div class="gold-line"></div>
+            <p>نحن في انتظارك للانضمام إلى عائلتنا الرياضية</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card fade-up">
+                <i class="fas fa-user" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                <h3>الكابتن محمد أبو السيد</h3>
+                <div class="phone">01096585997</div>
+                <div class="contact-actions">
+                    <a href="tel:01096585997" class="call">
+                        <i class="fas fa-phone"></i>
+                        اتصال
+                    </a>
+                    <a href="https://wa.me/201096585997" target="_blank" class="whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </a>
+                </div>
+            </div>
+            <div class="contact-card fade-up">
+                <i class="fas fa-user" style="font-size: 3rem; color: var(--gold); margin-bottom: 1rem;"></i>
+                <h3>الكابتن أحمد أبو السيد</h3>
+                <div class="phone">01065008552</div>
+                <div class="contact-actions">
+                    <a href="tel:01065008552" class="call">
+                        <i class="fas fa-phone"></i>
+                        اتصال
+                    </a>
+                    <a href="https://wa.me/201065008552" target="_blank" class="whatsapp">
+                        <i class="fab fa-whatsapp"></i>
+                        واتساب
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="facebook-section fade-up">
+            <a href="https://www.facebook.com/share/1KhGb8ygJa/" target="_blank" class="btn facebook-btn">
+                <i class="fab fa-facebook"></i>
+                تابعنا على فيسبوك
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3><i class="fas fa-dumbbell"></i> Academy Gym</h3>
+                <p>نادي كمال الأجسام المتخصص في دمنهور. نقدم بيئة تدريبية احترافية مع أحدث المعدات وأفضل الكباتنة.</p>
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/share/1KhGb8ygJa/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://wa.me/201096585997" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    <a href="https://wa.me/201065008552" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>روابط سريعة</h4>
+                <a href="#home">الرئيسية</a>
+                <a href="#about">من نحن</a>
+                <a href="#trainers">الكباتن</a>
+                <a href="#hours">المواعيد</a>
+                <a href="#calculator">الحاسبة</a>
+                <a href="#location">الموقع</a>
+            </div>
+            <div class="footer-links">
+                <h4>تواصل</h4>
+                <a href="tel:01096585997">محمد: 01096585997</a>
+                <a href="tel:01065008552">أحمد: 01065008552</a>
+                <a href="https://www.facebook.com/share/1KhGb8ygJa/" target="_blank">صفحة الفيسبوك</a>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>© 2026 Academy Gym. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- WhatsApp Float -->
+    <div class="wa-float">
+        <button class="wa-float-btn" onclick="toggleWa()">
+            <i class="fab fa-whatsapp"></i>
+        </button>
+        <div class="wa-dropdown" id="waDropdown">
+            <a href="https://wa.me/201096585997" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <div style="font-weight: 700;">الكابتن محمد أبو السيد</div>
+                    <div style="font-size: 0.8rem; color: #666;">01096585997</div>
+                </div>
+            </a>
+            <a href="https://wa.me/201065008552" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                <div>
+                    <div style="font-weight: 700;">الكابتن أحمد أبو السيد</div>
+                    <div style="font-size: 0.8rem; color: #666;">01065008552</div>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // Navbar scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        // Close menu on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('active');
+            });
+        });
+
+        // Scroll animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+        // WhatsApp toggle
+        function toggleWa() {
+            document.getElementById('waDropdown').classList.toggle('show');
+        }
+
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.wa-float')) {
+                document.getElementById('waDropdown').classList.remove('show');
+            }
+        });
+
+        // Calculator with recommendations
+        function calculate() {
+            const goal = document.getElementById('calc-goal').value;
+            const gender = document.getElementById('calc-gender').value;
+            const height = parseFloat(document.getElementById('calc-height').value);
+            const weight = parseFloat(document.getElementById('calc-weight').value);
+            const age = parseFloat(document.getElementById('calc-age').value);
+            const activity = parseFloat(document.getElementById('calc-activity').value);
+
+            if (!height || !weight || !age) {
+                alert('الرجاء إدخال الطول والوزن والعمر');
+                return;
+            }
+
+            // BMI
+            const bmi = weight / Math.pow(height / 100, 2);
+            const bmiFixed = bmi.toFixed(1);
+
+            let status = '', statusColor = '', statusBg = '';
+            if (bmi < 18.5) {
+                status = 'نقص في الوزن';
+                statusColor = '#f4a261';
+                statusBg = 'rgba(244, 162, 97, 0.15)';
+            } else if (bmi < 25) {
+                status = 'وزن مثالي';
+                statusColor = '#2a9d8f';
+                statusBg = 'rgba(42, 157, 143, 0.15)';
+            } else if (bmi < 30) {
+                status = 'زيادة في الوزن';
+                statusColor = '#e9c46a';
+                statusBg = 'rgba(233, 196, 106, 0.15)';
+            } else {
+                status = 'سمنة';
+                statusColor = '#e63946';
+                statusBg = 'rgba(230, 57, 70, 0.15)';
+            }
+
+            // BMR (Mifflin-St Jeor)
+            let bmr = gender === 'male'
+                ? (10 * weight) + (6.25 * height) - (5 * age) + 5
+                : (10 * weight) + (6.25 * height) - (5 * age) - 161;
+
+            let tdee = bmr * activity;
+            let targetCalories = tdee;
+
+            if (goal === 'loss') targetCalories -= 500;
+            else if (goal === 'gain') targetCalories += 500;
+
+            const water = (weight * 0.035).toFixed(1);
+
+            // Recommendations based on goal
+            const recs = {
+                loss: {
+                    workout: [
+                        'كارديو 30-45 دقيقة يومياً',
+                        'تمارين HIIT 3 مرات أسبوعياً',
+                        'رفع أوزان خفيفة بـ 12-15 تكرار',
+                        'المشي السريع 10,000 خطوة يومياً'
+                    ],
+                    diet: [
+                        'تقليل الكربوهيدرات المكررة',
+                        'زيادة البروتين (2g لكل كجم)',
+                        'تناول خضروات بكميات كبيرة',
+                        'شرب 3-4 لتر ماء يومياً',
+                        'تجنب السكريات والمشروبات الغازية'
+                    ],
+                    goalTips: [
+                        'خسارة 0.5-1 كجم أسبوعياً بشكل صحي',
+                        'لا تقل السعرات عن 1200 للنساء / 1500 للرجال',
+                        'قياس الوزن مرة واحدة أسبوعياً',
+                        'الصبر هو المفتاح - النتائج تستغرق وقتاً'
+                    ],
+                    sleep: [
+                        '7-9 ساعات نوم يومياً',
+                        'تجنب الأكل قبل النوم بـ 3 ساعات',
+                        'تقليل الضوء الأزرق قبل النوم'
+                    ]
+                },
+                gain: {
+                    workout: [
+                        'تمارين مركبة: سكوات، ديدليفت، بنش',
+                        '6-12 تكرار لكل مجموعة',
+                        'زيادة الأوزان تدريجياً',
+                        'راحة 48 ساعة بين كل مجموعة عضلية',
+                        'تدريب 4-5 أيام أسبوعياً'
+                    ],
+                    diet: [
+                        'زيادة السعرات بـ 300-500 عن الاحتياج',
+                        'بروتين 1.6-2.2g لكل كجم وزن',
+                        'كربوهيدرات معقدة: أرز، شوفان، بطاطس',
+                        'وجبات خفيفة بين الوجبات الرئيسية',
+                        'مكمل الكرياتين مفيد للتضخيم'
+                    ],
+                    goalTips: [
+                        'زيادة 0.25-0.5 كجم أسبوعياً',
+                        'تركيز على التقدم في الأوزان',
+                        'تسجيل التمارين لمتابعة التطور',
+                        'الصبر - بناء العضلات يحتاج شهوراً'
+                    ],
+                    sleep: [
+                        '7-9 ساعات نوم للتعافي العضلي',
+                        'تناول بروتين قبل النوم',
+                        'تجنب التدريب المتأخر ليلاً'
+                    ]
+                },
+                maintain: {
+                    workout: [
+                        'تمارين رفع أوزان 3-4 مرات أسبوعياً',
+                        'كارديو معتدل 2-3 مرات أسبوعياً',
+                        'تمارين مرنة وإطالة يومياً',
+                        ' varied training لتجنب الملل'
+                    ],
+                    diet: [
+                        'توازن بين البروتين والكربوهيدرات والدهون',
+                        '40% كربوهيدرات، 30% بروتين، 30% دهون',
+                        'تناول وجبات منتظمة',
+                        'شرب كمية كافية من الماء'
+                    ],
+                    goalTips: [
+                        'المحافظة على الوزن الحالي',
+                        'قياس الوزن أسبوعياً للتأكد من الاستقرار',
+                        'تغيير التمارين كل 4-6 أسابيع',
+                        'التركيز على اللياقة العامة والصحة'
+                    ],
+                    sleep: [
+                        '7-8 ساعات نوم منتظم',
+                        'نظام نوم ثابت',
+                        'تجنب الإجهاد المفرط'
+                    ]
+                }
+            };
+
+            const r = recs[goal];
+
+            // Update DOM
+            document.getElementById('bmiValue').textContent = bmiFixed;
+            const statusEl = document.getElementById('bmiStatus');
+            statusEl.textContent = status;
+            statusEl.style.color = statusColor;
+            statusEl.style.background = statusBg;
+
+            document.getElementById('recCalories').innerHTML = `
+                <strong style="color: var(--gold); font-size: 1.3rem;">${Math.round(targetCalories)}</strong> سعرة حرارية/يوم<br>
+                <span style="font-size: 0.9rem;">بناءً على هدفك: ${goal === 'loss' ? 'إنقاص الوزن' : goal === 'gain' ? 'زيادة الوزن' : 'المحافظة'}</span>
+            `;
+
+            document.getElementById('recWater').innerHTML = `
+                <strong style="color: var(--gold); font-size: 1.3rem;">${water}</strong> لتر/يوم<br>
+                <span style="font-size: 0.9rem;">زيادة الماء في أيام التمرين</span>
+            `;
+
+            const makeList = (items) => items.map(i => `<li>${i}</li>`).join('');
+            document.getElementById('recWorkout').innerHTML = makeList(r.workout);
+            document.getElementById('recDiet').innerHTML = makeList(r.diet);
+            document.getElementById('recGoal').innerHTML = makeList(r.goalTips);
+            document.getElementById('recSleep').innerHTML = makeList(r.sleep);
+
+            document.getElementById('calcResults').classList.add('show');
+            document.getElementById('calcResults').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    </script>
+</body>
+</html>"""
+
+output_path = '/mnt/agents/output/academy_gym.html'
+with open(output_path, 'w', encoding='utf-8') as f:
+    f.write(html_content)
+
+print(f"✅ تم حفظ الموقع بنجاح: {output_path}")
+print(f"📊 حجم الملف: {len(html_content):,} حرف")
